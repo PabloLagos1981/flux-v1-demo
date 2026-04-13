@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flux V1 Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="chat-area" aria-label="Chat de Flux">
+        <header class="topbar">
+          <div class="brand-block">
+            <div class="brand-mark" aria-hidden="true">F</div>
+            <div>
+              <p class="eyebrow">Flux V1</p>
+              <h1>Asistente financiero</h1>
+            </div>
+          </div>
+
+          <div class="connection-panel" aria-label="Configuracion de conexion">
+            <label class="mode-toggle">
+              <input id="demoMode" type="checkbox" checked />
+              <span>Modo demo</span>
+            </label>
+            <label class="api-field">
+              <span>API</span>
+              <input id="apiBaseUrl" type="url" value="http://localhost:8000" />
+            </label>
+          </div>
+        </header>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+        <section id="offerPanel" class="offer-panel hidden" aria-label="Oferta financiera"></section>
+        <section id="otpPanel" class="otp-panel hidden" aria-label="Validacion OTP"></section>
+
+        <form id="chatForm" class="composer" autocomplete="off">
+          <input
+            id="messageInput"
+            type="text"
+            placeholder="Escribe, por ejemplo: Quiero un credito de 2 millones"
+            aria-label="Mensaje para Flux"
+          />
+          <button id="sendButton" type="submit">Enviar</button>
+        </form>
+        <p id="errorText" class="error-text" role="alert"></p>
+      </section>
+
+      <aside class="insight-area" aria-label="Progreso de solicitud">
+        <div class="operator-strip">
+          <img
+            src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80"
+            alt="Atencion financiera digital"
+          />
+          <div>
+            <p class="eyebrow">Sesion activa</p>
+            <strong id="conversationLabel">Sin conversacion</strong>
+          </div>
+        </div>
+
+        <section class="progress-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Flujo</p>
+              <h2 id="flowName">Esperando intencion</h2>
+            </div>
+            <span id="progressBadge" class="progress-badge">0%</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <span id="progressFill"></span>
+          </div>
+          <ol id="sidebarSteps" class="steps-list"></ol>
+        </section>
+
+        <section class="fields-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Datos detectados</p>
+              <h2>Estado de campos</h2>
+            </div>
+          </div>
+          <div id="fieldsState" class="fields-list"></div>
+        </section>
+
+        <section class="auth-section">
+          <div>
+            <p class="eyebrow">Identidad</p>
+            <strong id="authStatus">Prospecto</strong>
+          </div>
+          <button id="openAuthButton" class="secondary-button" type="button">Login</button>
+        </section>
+
+        <button id="newConversationButton" class="ghost-button" type="button">Nueva conversacion</button>
+      </aside>
+    </main>
+
+    <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <section class="auth-modal">
+        <div class="modal-header">
+          <div>
+            <p class="eyebrow">Autenticacion requerida</p>
+            <h2 id="authTitle">Confirma tu identidad</h2>
+          </div>
+          <button id="closeAuthButton" class="icon-button" type="button" aria-label="Cerrar modal">×</button>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button id="loginTab" class="tab-button active" type="button">Login</button>
+          <button id="registerTab" class="tab-button" type="button">Registro</button>
+        </div>
+
+        <form id="authForm" class="auth-form">
+          <label>
+            Email
+            <input id="authEmail" type="email" required value="demo@flux.cl" />
+          </label>
+          <label>
+            Password
+            <input id="authPassword" type="password" required value="demo1234" />
+          </label>
+          <div id="registerFields" class="register-fields hidden">
+            <label>
+              RUT
+              <input id="authRut" type="text" value="12.345.678-9" />
+            </label>
+            <label>
+              Nombre
+              <input id="authName" type="text" value="Pablo Demo" />
+            </label>
+            <label>
+              Fecha nacimiento
+              <input id="authBirthdate" type="date" value="1998-05-15" />
+            </label>
+          </div>
+          <button id="authSubmitButton" type="submit">Ingresar</button>
+          <p id="authMessage" class="modal-message"></p>
+        </form>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
